@@ -1,0 +1,172 @@
+﻿@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Rounded Mplus 1c', ui-sans-serif, system-ui, sans-serif;
+  --color-azure-20: #0a2a5e;
+  --color-azure-35: #35527f;
+  --color-azure-67: #5cc9fb;
+  --color-azure-78: #8fdafd;
+  --color-page: #e3f5ff;
+  --color-soft: #d3efff;
+  --color-dandelion: #ffe062;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-azure-78);
+  color: var(--color-azure-20);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latar halaman 1080x1920. Pseudo-element fixed agar tetap jalan di iOS. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('./assets/bg/page-fixed.svg') center / cover no-repeat;
+}
+
+@layer components {
+  /* Garis dekor di samping judul seksi: ujung kanan (siku + titik) selalu terlihat. */
+  .heading-line {
+    flex: 1 1 0;
+    min-width: 1px;
+    height: 14px;
+    background: url('./assets/icons/heading-line.svg') right center / 960px 14px no-repeat;
+  }
+
+  /* Mobile: karakter dimask, logo menimpa dasar header, tagline di bawah. */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-art {
+    position: relative;
+    grid-area: 1 / 1;
+    height: 424px;
+    overflow: hidden;
+    background: url('./assets/bg/header-mobile.svg') center top / 100% 430px no-repeat;
+  }
+
+  .hero-character {
+    position: absolute;
+    top: 14px;
+    left: calc(50% + 4px);
+    width: 308px;
+    height: 421px;
+    transform: translateX(-50%);
+    mask: url('./assets/hero/character-mask.svg') top center / 308px 421px no-repeat;
+  }
+
+  .hero-logo {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    width: 352px;
+    max-width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .hero-tagline {
+    grid-area: 2 / 1;
+    padding: 6px 0 30px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* Tablet: karakter di kiri (terpotong 396px), logo + tagline rata tengah di kanan. */
+@media (min-width: 48rem) {
+  .page {
+    background: url('./assets/bg/page-tablet.svg') center top / cover no-repeat;
+  }
+
+  .hero {
+    height: 396px;
+    overflow: hidden;
+    grid-template-columns: 330px minmax(0, 390px);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 12px;
+    justify-content: center;
+  }
+
+  .hero-art {
+    grid-area: 1 / 1 / 5 / 2;
+    height: auto;
+    padding-top: 10px;
+    overflow: visible;
+    background: none;
+  }
+
+  .hero-character {
+    position: static;
+    display: block;
+    width: 330px;
+    height: auto;
+    aspect-ratio: 720 / 985;
+    transform: none;
+    mask: none;
+  }
+
+  .hero-logo {
+    grid-area: 2 / 2;
+    align-self: auto;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .hero-tagline {
+    grid-area: 3 / 2;
+    padding: 14px 0 0;
+    font-size: 18px;
+  }
+}
+
+/* Desktop: kolom kiri 436px, logo menimpa dasar karakter, tagline di bawahnya. */
+@media (min-width: 80rem) {
+  .page {
+    background-image: url('./assets/bg/page-desktop.svg');
+  }
+
+  .hero {
+    height: auto;
+    overflow: visible;
+    grid-template-columns: 436px;
+    grid-template-rows: none;
+    column-gap: 0;
+  }
+
+  .hero-art {
+    grid-area: 1 / 1;
+    margin-inline: 3px;
+    padding-top: 0;
+    aspect-ratio: 430 / 525.55;
+    overflow: hidden;
+  }
+
+  .hero-character {
+    width: 100%;
+    height: 111.93%;
+    aspect-ratio: auto;
+  }
+
+  .hero-logo {
+    grid-area: 2 / 1;
+    margin-top: -56px;
+  }
+
+  .hero-tagline {
+    grid-area: 3 / 1;
+  }
+}
